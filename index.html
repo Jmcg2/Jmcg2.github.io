@@ -1,434 +1,342 @@
 <!doctype html>
-<html id="top" data-theme="dark" lang="en" onload="checkCookies()">
+<html id="top" data-theme="dark" lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="/main/css/style.css">
-    <link rel="stylesheet" href="/main/css/print.css">
-    <link rel="icon" type="image/x-icon" href="main/img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap"
         rel="stylesheet">
-    <script src="https://kit.fontawesome.com/ca4eff4df4.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/main/css/style.css">
+    <link rel="icon" type="image/x-icon" href="main/img/favicon.png">
     <script src="/main/js/scripts.js"></script>
     <title>Resume: James McGoldrick</title>
 </head>
 
 <body id="resume">
-    <header class="bg-dark-opacity-hi bordered-bottom z-top">
-        <div class="compact inline">
-            <h2 class="compact">James </h2>
-            <h2 id="surname">McGoldrick</h2>
+    <!-- Material Design Icons (Apache 2.0), used by id below -->
+    <svg class="icon-set" aria-hidden="true">
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M18,3H6V7H18M19,12A1,1 0 0,1 18,11A1,1 0 0,1 19,10A1,1 0 0,1 20,11A1,1 0 0,1 19,12M16,19H8V14H16M19,8H5A3,3 0 0,0 2,11V17H6V21H18V17H22V11A3,3 0 0,0 19,8Z"/></symbol>
+        <symbol id="icon-email" viewBox="0 0 24 24"><path d="M20,8L12,13L4,8V6L12,11L20,6M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z"/></symbol>
+        <symbol id="icon-theme" viewBox="0 0 24 24"><path d="M7.5,2C5.71,3.15 4.5,5.18 4.5,7.5C4.5,9.82 5.71,11.85 7.53,13C4.46,13 2,10.54 2,7.5A5.5,5.5 0 0,1 7.5,2M19.07,3.5L20.5,4.93L4.93,20.5L3.5,19.07L19.07,3.5M12.89,5.93L11.41,5L9.97,6L10.39,4.3L9,3.24L10.75,3.12L11.33,1.47L12,3.1L13.73,3.13L12.38,4.26L12.89,5.93M9.59,9.54L8.43,8.81L7.31,9.59L7.65,8.27L6.56,7.44L7.92,7.35L8.37,6.06L8.88,7.33L10.24,7.36L9.19,8.23L9.59,9.54M19,13.5A5.5,5.5 0 0,1 13.5,19C12.28,19 11.15,18.6 10.24,17.93L17.93,10.24C18.6,11.15 19,12.28 19,13.5M14.6,20.08L17.37,18.93L17.13,22.28L14.6,20.08M18.93,17.38L20.08,14.61L22.28,17.15L18.93,17.38M20.08,12.42L18.94,9.64L22.28,9.88L20.08,12.42M9.63,18.93L12.4,20.08L9.87,22.27L9.63,18.93Z"/></symbol>
+        <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/></symbol>
+        <symbol id="icon-school" viewBox="0 0 24 24"><path d="M11.5,1L2,6V8H21V6M16,10V17H19V10M2,22H21V19H2M10,10V17H13V10M4,10V17H7V10H4Z"/></symbol>
+    </svg>
 
-            <div class="compact inline" id="title">
-                <h3 class="typewrite" data-period="2000"
+    <div class="page">
+        <div class="intro">
+            <!-- the header sits on the dark photo, so it stays dark in both themes -->
+            <header data-theme="dark">
+                <h1>James <span id="surname">McGoldrick</span></h1>
+                <p class="typewrite" data-period="2000"
                     data-type='[ "Software Engineer", "Program Manager", "Operations Lead", "Cybersecurity Analyst"]'>
-                    <span class="wrap"></span>
-                </h3>
-            </div>
+                    <span class="wrap">Software Engineer</span>
+                </p>
 
-            <div class="compact inline">
-                <button title="Download" class="bg-no square-small rounded bordered" onclick="savePDF()">
-                    <a class="fa-solid fa-download"></a></button>
-                <button title="Print" class="bg-no square-small rounded bordered" onclick="printPDF()">
-                    <a class="fa-solid fa-print"></a></button>
-                <button title="Show/Hide Information" class="bg-no square-small rounded bordered"
-                    onclick="toggleFooter()">
-                    <a id="contactInfoSelector" class="fa-solid fa-envelope"></a></button>
-                <button title="Dark Mode" class="bg-no square-small rounded bordered" onclick="toggleDarkMode()">
-                    <a id="darkModeSelector" class="fa-solid fa-circle-half-stroke"></a></button>
-            </div>
-
-            <div id="footer-text" class="bordered-top compact columns">
-                <h3 class="inline compact">
-                    <a class="fa-solid fa-envelope icon-small"></a>
-                    jmcgoldrick2@gmail.com
-                </h3>
-                <h3 class="inline compact">
-                    <a class="fa-solid fa-phone icon-small"></a>
-                    862-324-2563
-                </h3>
-                <h3 class="inline compact">
-                    <a class="fa-solid fa-location-dot icon-small"></a>
-                    Belleville, IL
-                </h3>
-            </div>
-    </header>
-
-    <main>
-        <div class="constrain-width">
-
-            <div class="columns">
-                <div class="column-25 compact">
-                    <h4 class="section">Skills</h4>
-                    <div class="bg-dark-opacity-hi rounded bordered compact extra-margin-bottom">
-                        <ul class="compact">
-                            <li>Agile Methodologies</li>
-                            <li>CI/CD Pipelines</li>
-                            <li>Change Management</li>
-                            <li>Conflict Resolution</li>
-                            <li>Containerization</li>
-                            <li>Orchestration</li>
-                            <li>Computer Vision</li>
-                            <li>DevSecOps Principles</li>
-                            <li>Documentation</li>
-                            <li>Distribution/Licensing</li>
-                            <li>Information Protection</li>
-                            <li>Machine Learning</li>
-                            <li>Operational Security</li>
-                            <li>Operations Continuity</li>
-                            <li>Process Improvement</li>
-                            <li>Performance Monitoring</li>
-                            <li>Remote Team Management</li>
-                            <li>Resource Management</li>
-                            <li>Version Control</li>
-                        </ul>
-                    </div>
-                    <h4 class="section">Languages</h4>
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed extra-margin-bottom">
-                        <ul class="compact column-gutter">
-                            <li>English</li>
-                            <li>Spanish</li>
-                        </ul>
-                        <ul class="compact">
-                            <li>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                            </li>
-                            <li>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                            </li>
-                        </ul>
-                    </div>
-                    <h4 class="section">Programming</h4>
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed extra-margin-bottom">
-                        <ul class="compact column-gutter">
-                            <li>HTML/CSS</li>
-                            <li>C</li>
-                            <li>C#</li>
-                            <li>C++</li>
-                            <li>Java</li>
-                            <li>Kotlin</li>
-                            <li>Javascript</li>
-                            <li>Typescript</li>
-                        </ul>
-                        <ul class="compact">
-                            <li>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                            </li>
-                            <li>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                            </li>
-                            <li>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                            </li>
-                            <li>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                            </li>
-                            <li>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                            </li>
-                            <li>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                            </li>
-                            <li>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                            </li>
-                            <li>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                                <a class="fa-solid fa-circle icon-small-disabled"></a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <h4 class="section">Recognition</h4>
-                    <div class="bg-dark-opacity-hi rounded bordered compact extra-margin-bottom">
-                        <ul class="compact">
-                            <li>
-                                <b>2025</b>
-                                <br>Division CGO of the year
-                                <br>Operating Location CGO of the year
-                                <br>Operating Location CGO of Q3
-                                <br>Operating Location CGO of Q1
-                            </li>
-                            <li>
-                                <b>2024</b>
-                                <br>Division CGO of the year
-                                <br>Operating Location CGO of the year
-                                <br>Division IT Professional of the year
-                            </li>
-                            <li>
-                                <b>2023</b>
-                                <br>Division CGO of Q4
-                                <br>Air and Space Commendation
-                                <br>Distinguished Graduate, UCWT
-                                <br>Top Contributor, UCWT
-                            </li>
-                            <li>
-                                <b>2022</b>
-                                <br>Top Cadet, CS 454
-                                <br>Top Cadet, CS 467
-                            </li>
-                        </ul>
-                    </div>
+                <div class="actions">
+                    <button type="button" class="button primary" onclick="savePDF()"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>Download</button>
+                    <button type="button" class="button" onclick="printPDF()"><svg class="icon" aria-hidden="true"><use href="#icon-print"></use></svg>Print</button>
+                    <button type="button" class="button" aria-expanded="false" aria-controls="footer-text"
+                        onclick="toggleFooter()"><svg class="icon" aria-hidden="true"><use href="#icon-email"></use></svg><span id="contactInfoSelector">Contact</span></button>
+                    <button type="button" class="button" onclick="toggleDarkMode()"><svg class="icon" aria-hidden="true"><use href="#icon-theme"></use></svg><span
+                            id="darkModeSelector">Light theme</span></button>
                 </div>
 
-                <div class="column-50 compact">
-                    <h4 class="section">Synopsis</h4>
-                    <div class="bg-dark-opacity-hi rounded bordered compact extra-margin-bottom">
-                        <ol class="compact extra-margin-left">
-                            <li>IT Project Manager, Software Engineer</li>
-                            <li>Background in Computer Science and Cyber Security across software lifecycle </li>
-                            <li>Focus in aviation mission systems and DoD Open Mission Systems standards</li>
-                            <li>Industry Partner with Boeing, Northrop Grumman, Palantir, and 10 other businesses</li>
-                            <li>Experience managing 60+ person teams and $10M+ portfolios</li>
-                        </ol>
-                    </div>
-
-                    <h4 class="section">Experience</h4>
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed middle extra-margin-bottom">
-                        <P class="compact column-gutter middle-text">
-                            <a href="https://www.aflcmc.af.mil/NEWS/Article/4102303/airspace-mission-planning-division-delivers-decision-advantage/"
-                                target="_blank">
-                                <img src="main/img/c3m.png" class="compact logo-small"></img>
-                            </a>
-                            <b>Jun 25
-                                <br>-
-                                <br>Present</b>
-                        </P>
-                        <p class="compact bordered-left">
-                            <b>INTERIM LEAD SOFTWARE ENGINEER</b><br>
-                            Ghost Agile Release Train
-                            <a class="fa-solid fa-location-dot icon-small"></a> <i>Scott AFB, IL</i>
-                            <br><br>
-                            In addition to Deputy Branch Chief duties, served in a dual capacity as
-                            Technical lead on two contracts totaling \$15M in annual allocations. Engineered and
-                            directed creation of 29 dynamic mission planning applications and critical tactical edge
-                            data services. Leveraged agile principles and extreme programming to rapidly integrate with
-                            23 systems.
-                        </p>
-                    </div>
-
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed middle extra-margin-bottom">
-                        <P class="compact column-gutter middle-text">
-                            <a href="https://www.amc.af.mil/News/Article-Display/Article/2349963/air-force-recognizes-scotts-conjure-team-as-official-software-factory/"
-                                target="_blank">
-                                <img src="main/img/conjure.png" class="compact logo-small"></img>
-                            </a>
-                            <b>Mar 24
-                                <br>-
-                                <br>Nov 24</b>
-                        </P>
-                        <p class="compact bordered-left">
-                            <b>INTERIM BRANCH CHIEF</b><br>
-                            Conjure (Rapid Prototyping) Branch
-                            <a class="fa-solid fa-location-dot icon-small"></a> <i>Scott AFB, IL</i>
-                            <br><br>
-                            In addition to Deputy Branch Chief duties, served in a dual capacity as adminstrative lead
-                            and technical lead for nine months. Managed execution of \$200K annual operational and
-                            capital expenses budget. Directly supervised six individuals across two performance
-                            management and appraisal systems.
-                        </p>
-                    </div>
-
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed middle extra-margin-bottom">
-                        <P class="compact column-gutter middle-text">
-                            <a href="https://www.amc.af.mil/News/Article-Display/Article/2349963/air-force-recognizes-scotts-conjure-team-as-official-software-factory/"
-                                target="_blank">
-                                <img src="main/img/conjure.png" class="compact logo-small"></img>
-                            </a>
-                            <b>Oct 23
-                                <br>-
-                                <br>Present</b>
-                        </P>
-                        <p class="compact bordered-left">
-                            <b>DEPUTY BRANCH CHIEF</b><br>
-                            Conjure (Rapid Prototyping) Branch
-                            <a class="fa-solid fa-location-dot icon-small"></a> <i>Scott AFB, IL</i>
-                            <br><br>
-                            Managed a 61-member organic Software Development team, creating dynamic mission planning
-                            applications. Leveraged agile software development principles to rapidly provide
-                            capabilities to AMC, ACC, and AFGSC aircrews. Advised Branch Chief, maximizing subject
-                            matter expertise across six response teams. As deputy, assumed all branch leadership
-                            responsibilities as necessary.
-                        </p>
-                    </div>
-
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed middle extra-margin-bottom">
-                        <P class="compact column-gutter middle-text">
-                            <a href="https://www.aiaccelerator.af.mil/About-Us/" target="_blank">
-                                <img src="main/img/aia.png" class="compact logo-small"></img>
-                            </a>
-                            <b>May 23
-                                <br>-
-                                <br>Oct 23</b>
-                        </P>
-                        <p class="compact bordered-left">
-                            <b>PHANTOM PROGRAM MANAGER</b><br>
-                            DAF-MIT AI Accelerator
-                            <a class="fa-solid fa-location-dot icon-small"></a> <i>Cambridge, MA</i>
-                            <br><br>
-                            Analyzed program performance coordinated activities across 30 fellows spanning 3 cohorts.
-                            Organized and facilitated communications between military permanent party, MIT
-                            instructors, Lincoln Lab researchers, and phantom fellows. Collaborated with executive
-                            team to ensure program alignment with institution objectives. Solicited fellowship
-                            applications and reviewed 350 applications per cohort.
-                        </p>
-                    </div>
+                <div id="footer-text" class="contact" hidden>
+                    <p class="chip"><svg class="icon" aria-hidden="true"><use href="#icon-email"></use></svg><span><small>Email</small>jmcgoldrick2@gmail.com</span></p>
+                    <p class="chip"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg><span><small>Phone</small>862-324-2563</span></p>
+                    <p class="chip"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg><span><small>Location</small>Belleville, IL</span></p>
                 </div>
+            </header>
 
-                <div class="column-25 compact">
-                    <h4 class="section">Education</h4>
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed middle extra-margin-bottom">
-                        <P class="compact column-gutter middle-text">
-                            <a href="https://www.wgu.edu/online-it-degrees/cybersecurity-information-assurance-masters-program.html"
-                                target="_blank">
-                                <img src="main/img/wgu.png" class="compact logo-small"></img>
-                            </a>
-                            <b>2024</b>
-                        </P>
-                        <p class="compact bordered-left">
-                            <b>Computer Security & Information Assurance</b>
-                            <br>MS <a class="fa-solid fa-building-columns icon-small"></a> WGU
-                            <br><i>School of Info. Tech.</i>
-                        </p>
-                    </div>
-
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed middle extra-margin-bottom">
-                        <P class="compact column-gutter middle-text">
-                            <a href="https://www.usafa.edu/academic/computer-science/" target="_blank">
-                                <img src="main/img/usaf.png" class="compact logo-small"></img>
-                            </a>
-                            <b>2022</b>
-                        </P>
-                        <p class="compact bordered-left">
-                            <b>Computer Science</b>
-                            <br>BS <a class="fa-solid fa-building-columns icon-small"></a> USAF Academy
-                            <br><i>3.6 GPA</i>
-                            <br><i>Spanish Minor</i>
-                        </p>
-                    </div>
-
-                    <h4 class="section">Training</h4>
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed middle extra-margin-bottom">
-                        <P class="compact column-gutter middle-text">
-                            <a href="https://www.keesler.af.mil/About-Us/Fact-Sheets/Display/Article/608770/333rd-training-squadron/"
-                                target="_blank">
-                                <img src="main/img/333.png" class="compact logo-small"></img>
-                            </a>
-                            <b>2023</b>
-                        </P>
-                        <p class="compact bordered-left">
-                            <b>Undergraduate Cyber Warfare Training</b>
-                            <br>333 TRS <a class="fa-solid fa-building-columns icon-small"></a> Keesler AFB
-                            <br><i>3.9 GPA - Distinguished Graduate</i>
-                        </p>
-                    </div>
-
-                    <h4 class="section">Certifications</h4>
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed middle extra-margin-bottom">
-                        <a href="https://www.pmi.org/certifications/project-management-pmp" target="_blank">
-                            <img src="main/img/pmp.png" class="compact column-gutter logo-small"></img>
-                        </a>
-                        <p class="compact bordered-left">
-                            <b>Jul 2026</b>
-                            <br><a class="fa-solid fa-building-columns icon-small"></a> PMI Core Series
-                            <br><i>PMP</i><br>
-                        </p>
-                    </div>
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed middle extra-margin-bottom">
-                        <a href="https://www.comptia.org/en-us/certifications/securityx/" target="_blank">
-                            <img src="main/img/securityx.png" class="compact column-gutter logo-small"></img>
-                        </a>
-                        <p class="compact bordered-left">
-                            <b>Jul 2024</b>
-                            <br><a class="fa-solid fa-building-columns icon-small"></a> Comptia Xpert Series
-                            <br><i>SecurityX</i><br>
-                        </p>
-                    </div>
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed middle extra-margin-bottom">
-                        <a href="https://www.comptia.org/en-us/certifications/pentest/" target="_blank">
-                            <img src="main/img/pent.png" class="compact column-gutter logo-small"></img>
-                        </a>
-                        <p class="compact bordered-left">
-                            <b>Mar 2024</b>
-                            <br><a class="fa-solid fa-building-columns icon-small"></a> Comptia Plus Series
-                            <br><i>Pentest+</i><br>
-                        </p>
-                    </div>
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed middle extra-margin-bottom">
-                        <a href="https://www.comptia.org/en-us/certifications/cybersecurity-analyst/" target="_blank">
-                            <img src="main/img/cysa.png" class="compact column-gutter logo-small"></img>
-                        </a>
-                        <p class="compact bordered-left">
-                            <b>Feb 2024</b>
-                            <br><a class="fa-solid fa-building-columns icon-small"></a> Comptia Plus Series
-                            <br><i>CySa+</i><br>
-                        </p>
-                    </div>
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed middle extra-margin-bottom">
-                        <a href="https://www.comptia.org/en-us/certifications/security/" target="_blank">
-                            <img src="main/img/sec.png" class="compact column-gutter logo-small"></img>
-                        </a>
-                        <p class="compact bordered-left">
-                            <b>Sep 2024</b>
-                            <br><a class="fa-solid fa-building-columns icon-small"></a> Comptia Plus Series
-                            <br><i>Security+</i><br>
-                        </p>
-                    </div>
-
-                    <h4 class="section">Clearances</h4>
-                    <div class="bg-dark-opacity-hi rounded bordered compact columns-fixed middle extra-margin-bottom">
-                        <a href="https://www.dcsa.mil/Personnel-Vetting/Background-Investigations-for-Applicants/Check-Your-Status/"
-                            target="_blank">
-                            <img src="main/img/dod.png" class="compact column-gutter logo-small">
-                        </a>
-                        <p class="compact bordered-left"> Secret clearance, contact for additional information.</p>
-                    </div>
-
-                </div>
-            </div>
+            <section class="card synopsis">
+                <h2>Synopsis</h2>
+                <ol>
+                    <li>IT Project Manager, Software Engineer</li>
+                    <li>Background in Computer Science and Cyber Security across software lifecycle</li>
+                    <li>Focus in aviation mission systems and DoD Open Mission Systems standards</li>
+                    <li>Industry Partner with Boeing, Northrop Grumman, Palantir, and 10 other businesses</li>
+                    <li>Experience managing 60+ person teams and $10M+ portfolios</li>
+                </ol>
+            </section>
         </div>
-    </main>
+
+        <main>
+            <div class="column work">
+                <section class="card">
+                    <h2>Experience</h2>
+                    <article class="entry job">
+                        <a class="logo" href="https://www.aflcmc.af.mil/NEWS/Article/4102303/airspace-mission-planning-division-delivers-decision-advantage/" target="_blank" rel="noopener">
+                            <img src="main/img/c3m.png" alt="Airspace Mission Planning Division" width="60" height="60">
+                        </a>
+                        <div class="entry-head">
+                            <div class="entry-title">
+                                <h3>Interim Lead Software Engineer</h3>
+                                <span class="date">Jun 25 – Present</span>
+                            </div>
+                            <p class="meta">Ghost Agile Release Train <span class="place"><svg class="icon-small" aria-hidden="true"><use href="#icon-pin"></use></svg> <i>Scott AFB, IL</i></span></p>
+                        </div>
+                        <p class="job-text">In addition to Deputy Branch Chief duties, served in a dual capacity as technical lead on two contracts totaling $15M in annual allocations. Engineered and directed creation of 29 dynamic mission planning applications and critical tactical edge data services. Leveraged agile principles and extreme programming to rapidly integrate with 23 systems.</p>
+                    </article>
+                    <article class="entry job">
+                        <a class="logo" href="https://www.amc.af.mil/News/Article-Display/Article/2349963/air-force-recognizes-scotts-conjure-team-as-official-software-factory/" target="_blank" rel="noopener">
+                            <img src="main/img/conjure.png" alt="Conjure software factory" width="60" height="60">
+                        </a>
+                        <div class="entry-head">
+                            <div class="entry-title">
+                                <h3>Interim Branch Chief</h3>
+                                <span class="date">Mar 24 – Nov 24</span>
+                            </div>
+                            <p class="meta">Conjure (Rapid Prototyping) Branch <span class="place"><svg class="icon-small" aria-hidden="true"><use href="#icon-pin"></use></svg> <i>Scott AFB, IL</i></span></p>
+                        </div>
+                        <p class="job-text">In addition to Deputy Branch Chief duties, served in a dual capacity as administrative lead and technical lead for nine months. Managed execution of $200K annual operational and capital expenses budget. Directly supervised six individuals across two performance management and appraisal systems.</p>
+                    </article>
+                    <article class="entry job">
+                        <a class="logo" href="https://www.amc.af.mil/News/Article-Display/Article/2349963/air-force-recognizes-scotts-conjure-team-as-official-software-factory/" target="_blank" rel="noopener">
+                            <img src="main/img/conjure.png" alt="Conjure software factory" width="60" height="60">
+                        </a>
+                        <div class="entry-head">
+                            <div class="entry-title">
+                                <h3>Deputy Branch Chief</h3>
+                                <span class="date">Oct 23 – Present</span>
+                            </div>
+                            <p class="meta">Conjure (Rapid Prototyping) Branch <span class="place"><svg class="icon-small" aria-hidden="true"><use href="#icon-pin"></use></svg> <i>Scott AFB, IL</i></span></p>
+                        </div>
+                        <p class="job-text">Managed a 61-member organic software development team, creating dynamic mission planning applications. Leveraged agile software development principles to rapidly provide capabilities to AMC, ACC, and AFGSC aircrews. Advised Branch Chief, maximizing subject matter expertise across six response teams. As deputy, assumed all branch leadership responsibilities as necessary.</p>
+                    </article>
+                    <article class="entry job">
+                        <a class="logo" href="https://www.aiaccelerator.af.mil/About-Us/" target="_blank" rel="noopener">
+                            <img src="main/img/aia.png" alt="DAF-MIT AI Accelerator" width="60" height="60">
+                        </a>
+                        <div class="entry-head">
+                            <div class="entry-title">
+                                <h3>Phantom Program Manager</h3>
+                                <span class="date">May 23 – Oct 23</span>
+                            </div>
+                            <p class="meta">DAF-MIT AI Accelerator <span class="place"><svg class="icon-small" aria-hidden="true"><use href="#icon-pin"></use></svg> <i>Cambridge, MA</i></span></p>
+                        </div>
+                        <p class="job-text">Analyzed program performance and coordinated activities across 30 fellows spanning 3 cohorts. Organized and facilitated communications between military permanent party, MIT instructors, Lincoln Lab researchers, and phantom fellows. Collaborated with executive team to ensure program alignment with institution objectives. Solicited fellowship applications and reviewed 350 applications per cohort.</p>
+                    </article>
+                </section>
+
+                <section class="card">
+                    <h2>Recognition</h2>
+                    <div class="years">
+                        <div>
+                            <h3>2025</h3>
+                            <ul>
+                                <li>Division CGO of the year</li>
+                                <li>Operating Location CGO of the year</li>
+                                <li>Operating Location CGO of Q3</li>
+                                <li>Operating Location CGO of Q1</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>2024</h3>
+                            <ul>
+                                <li>Division CGO of the year</li>
+                                <li>Operating Location CGO of the year</li>
+                                <li>Division IT Professional of the year</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>2023</h3>
+                            <ul>
+                                <li>Division CGO of Q4</li>
+                                <li>Air and Space Commendation</li>
+                                <li>Distinguished Graduate, UCWT</li>
+                                <li>Top Contributor, UCWT</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>2022</h3>
+                            <ul>
+                                <li>Top Cadet, CS 454</li>
+                                <li>Top Cadet, CS 467</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="column credentials">
+                <section class="card">
+                    <h2>Education</h2>
+                    <article class="entry">
+                        <a class="logo" href="https://www.wgu.edu/online-it-degrees/cybersecurity-information-assurance-masters-program.html" target="_blank" rel="noopener">
+                            <img src="main/img/wgu.png" alt="Western Governors University" width="60" height="60">
+                        </a>
+                        <div class="entry-head">
+                            <div class="entry-title">
+                                <h3>Computer Security &amp; Information Assurance</h3>
+                                <span class="date">2024</span>
+                            </div>
+                            <p class="meta">MS <svg class="icon-small" aria-hidden="true"><use href="#icon-school"></use></svg> WGU</p>
+                            <p class="meta"><i>School of Info. Tech.</i></p>
+                        </div>
+                    </article>
+                    <article class="entry">
+                        <a class="logo" href="https://www.usafa.edu/academic/computer-science/" target="_blank" rel="noopener">
+                            <img src="main/img/usaf.png" alt="United States Air Force" width="60" height="60">
+                        </a>
+                        <div class="entry-head">
+                            <div class="entry-title">
+                                <h3>Computer Science</h3>
+                                <span class="date">2022</span>
+                            </div>
+                            <p class="meta">BS <svg class="icon-small" aria-hidden="true"><use href="#icon-school"></use></svg> USAF Academy</p>
+                            <p class="meta"><i>3.6 GPA</i></p>
+                            <p class="meta"><i>Spanish Minor</i></p>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="card">
+                    <h2>Training</h2>
+                    <article class="entry">
+                        <a class="logo" href="https://www.keesler.af.mil/About-Us/Fact-Sheets/Display/Article/608770/333rd-training-squadron/" target="_blank" rel="noopener">
+                            <img src="main/img/333.png" alt="333rd Training Squadron" width="60" height="60">
+                        </a>
+                        <div class="entry-head">
+                            <div class="entry-title">
+                                <h3>Undergraduate Cyber Warfare Training</h3>
+                                <span class="date">2023</span>
+                            </div>
+                            <p class="meta">333 TRS <svg class="icon-small" aria-hidden="true"><use href="#icon-school"></use></svg> Keesler AFB</p>
+                            <p class="meta"><i>3.9 GPA - Distinguished Graduate</i></p>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="card">
+                    <h2>Certifications</h2>
+                    <article class="entry">
+                        <a class="logo" href="https://www.pmi.org/certifications/project-management-pmp" target="_blank" rel="noopener">
+                            <img src="main/img/pmp.png" alt="PMP badge" width="60" height="60">
+                        </a>
+                        <div class="entry-head">
+                            <div class="entry-title">
+                                <h3>PMP</h3>
+                                <span class="date">Jul 2026</span>
+                            </div>
+                            <p class="meta"><svg class="icon-small" aria-hidden="true"><use href="#icon-school"></use></svg> PMI Core Series</p>
+                        </div>
+                    </article>
+                    <article class="entry">
+                        <a class="logo" href="https://www.comptia.org/en-us/certifications/securityx/" target="_blank" rel="noopener">
+                            <img src="main/img/securityx.png" alt="CompTIA SecurityX badge" width="60" height="60">
+                        </a>
+                        <div class="entry-head">
+                            <div class="entry-title">
+                                <h3>SecurityX</h3>
+                                <span class="date">Jul 2024</span>
+                            </div>
+                            <p class="meta"><svg class="icon-small" aria-hidden="true"><use href="#icon-school"></use></svg> CompTIA Xpert Series</p>
+                        </div>
+                    </article>
+                    <article class="entry">
+                        <a class="logo" href="https://www.comptia.org/en-us/certifications/pentest/" target="_blank" rel="noopener">
+                            <img src="main/img/pent.png" alt="CompTIA PenTest+ badge" width="60" height="60">
+                        </a>
+                        <div class="entry-head">
+                            <div class="entry-title">
+                                <h3>PenTest+</h3>
+                                <span class="date">Mar 2024</span>
+                            </div>
+                            <p class="meta"><svg class="icon-small" aria-hidden="true"><use href="#icon-school"></use></svg> CompTIA Plus Series</p>
+                        </div>
+                    </article>
+                    <article class="entry">
+                        <a class="logo" href="https://www.comptia.org/en-us/certifications/cybersecurity-analyst/" target="_blank" rel="noopener">
+                            <img src="main/img/cysa.png" alt="CompTIA CySA+ badge" width="60" height="60">
+                        </a>
+                        <div class="entry-head">
+                            <div class="entry-title">
+                                <h3>CySA+</h3>
+                                <span class="date">Feb 2024</span>
+                            </div>
+                            <p class="meta"><svg class="icon-small" aria-hidden="true"><use href="#icon-school"></use></svg> CompTIA Plus Series</p>
+                        </div>
+                    </article>
+                    <article class="entry">
+                        <a class="logo" href="https://www.comptia.org/en-us/certifications/security/" target="_blank" rel="noopener">
+                            <img src="main/img/sec.png" alt="CompTIA Security+ badge" width="60" height="60">
+                        </a>
+                        <div class="entry-head">
+                            <div class="entry-title">
+                                <h3>Security+</h3>
+                                <span class="date">Sep 2024</span>
+                            </div>
+                            <p class="meta"><svg class="icon-small" aria-hidden="true"><use href="#icon-school"></use></svg> CompTIA Plus Series</p>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="card">
+                    <h2>Clearances</h2>
+                    <div class="entry">
+                        <a class="logo" href="https://www.dcsa.mil/Personnel-Vetting/Background-Investigations-for-Applicants/Check-Your-Status/" target="_blank" rel="noopener">
+                            <img src="main/img/dod.png" alt="Department of Defense" width="60" height="60">
+                        </a>
+                        <p>Secret clearance, contact for additional information.</p>
+                    </div>
+                </section>
+            </div>
+
+            <div class="column abilities">
+                <section class="card">
+                    <h2>Skills</h2>
+                    <ul class="skills">
+                        <li>Agile Methodologies</li>
+                        <li>CI/CD Pipelines</li>
+                        <li>Change Management</li>
+                        <li>Conflict Resolution</li>
+                        <li>Containerization</li>
+                        <li>Orchestration</li>
+                        <li>Computer Vision</li>
+                        <li>DevSecOps Principles</li>
+                        <li>Documentation</li>
+                        <li>Distribution/Licensing</li>
+                        <li>Information Protection</li>
+                        <li>Machine Learning</li>
+                        <li>Operational Security</li>
+                        <li>Operations Continuity</li>
+                        <li>Process Improvement</li>
+                        <li>Performance Monitoring</li>
+                        <li>Remote Team Management</li>
+                        <li>Resource Management</li>
+                        <li>Version Control</li>
+                    </ul>
+                </section>
+
+                <section class="card">
+                    <h2>Programming</h2>
+                    <ul class="ratings">
+                        <li>HTML/CSS <span class="dots" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+                        <li>C <span class="dots" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+                        <li>C# <span class="dots" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+                        <li>C++ <span class="dots" role="img" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></li>
+                        <li>Java <span class="dots" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+                        <li>Kotlin <span class="dots" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+                        <li>JavaScript <span class="dots" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+                        <li>TypeScript <span class="dots" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+                    </ul>
+                </section>
+
+                <section class="card">
+                    <h2>Languages</h2>
+                    <ul class="ratings">
+                        <li>English <span class="dots" role="img" aria-label="5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+                        <li>Spanish <span class="dots" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+                    </ul>
+                </section>
+            </div>
+        </main>
+    </div>
 </body>
 
 </html>

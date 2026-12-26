@@ -22,7 +22,8 @@ TxtType.prototype.tick = function () {
         this.txt = fullTxt.substring(0, this.txt.length + 1);
     }
 
-    this.el.innerHTML = '<span class="wrap">' + this.txt + '</span>';
+    // a zero-width space keeps the caret in place while the text is empty
+    this.el.querySelector('.wrap').textContent = this.txt || '\u200b';
 
     var that = this;
     var delta = 200 - Math.random() * 100;
@@ -80,45 +81,26 @@ function toggleFooter() {
     const footer = document.getElementById('footer-text');
     const selector = document.getElementById('contactInfoSelector');
 
-    if (showingFooter) {
-        showingFooter = false;
-        footer.style.display = 'none';
-        selector.style.color = 'var(--tertiary-color)';
-        
-    } else {
-        showingFooter = true;
-        footer.style.display = 'flex';
-        selector.style.color = 'var(--accent-color)';
-    }
+    showingFooter = !showingFooter;
+
+    footer.hidden = !showingFooter;
+    selector.textContent = showingFooter ? 'Hide contact' : 'Contact';
+    selector.closest('button').setAttribute('aria-expanded', showingFooter);
 }
 
 function toggleDarkMode() {
-    const root = document.documentElement;
-    const selector = document.getElementById("darkModeSelector");
+    const selector = document.getElementById('darkModeSelector');
 
-    if (!currentThemeDark) {
-        currentThemeDark = true;
+    currentThemeDark = !currentThemeDark;
 
-        root.style.setProperty('--primary-color', 'var(--dark-primary-color)');
-        root.style.setProperty('--secondary-color', 'var(--dark-medium-color)');
-        root.style.setProperty('--tertiary-color', 'var(--dark-light-color)');
-        root.style.setProperty('--accent-color', 'var(--dark-accent-color)');
-
-        selector.style.color = 'var(--tertiary-color)';
-
-    } else {
-        currentThemeDark = false;
-
-        root.style.setProperty('--primary-color', 'var(--light-primary-color)');
-        root.style.setProperty('--secondary-color', 'var(--light-medium-color)');
-        root.style.setProperty('--tertiary-color', 'var(--light-light-color)');
-        root.style.setProperty('--accent-color', 'var(--light-accent-color)');
-
-        selector.style.color = 'var(--accent-color)';
-    }
+    document.documentElement.dataset.theme = currentThemeDark ? 'dark' : 'light';
+    selector.textContent = currentThemeDark ? 'Light theme' : 'Dark theme';
 }
 
 window.onload = function () {
+    // leave the first title standing for visitors who ask for less motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+
     var elements = document.getElementsByClassName('typewrite');
     for (var i = 0; i < elements.length; i++) {
         var toRotate = elements[i].getAttribute('data-type');
