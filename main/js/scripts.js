@@ -97,7 +97,63 @@ function toggleDarkMode() {
     selector.textContent = currentThemeDark ? 'Light theme' : 'Dark theme';
 }
 
+// space left above a card when the arrows scroll to it
+const cardGap = 16;
+
+// where an arrow press is heading, so quick presses count from there
+var cardScrollTarget = null;
+var cardScrollTimer;
+
+function maxScroll() {
+    return document.documentElement.scrollHeight - window.innerHeight;
+}
+
+function scrollToCard(direction) {
+    const from = cardScrollTarget ?? window.scrollY;
+    // the page top comes first, so going back from the first card shows the header
+    const stops = [0];
+
+    document.querySelectorAll('.card').forEach(function (card) {
+        const top = card.getBoundingClientRect().top + window.scrollY - cardGap;
+        stops.push(Math.min(Math.max(top, 0), maxScroll()));
+    });
+
+    // 2px of slack absorbs fractional scroll positions
+    const target = direction > 0
+        ? stops.find(function (stop) { return stop > from + 2; })
+        : stops.reverse().find(function (stop) { return stop < from - 2; });
+
+    if (target === undefined) { return; }
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    cardScrollTarget = target;
+    window.scrollTo({ top: target, behavior: reduceMotion ? 'auto' : 'smooth' });
+    updateCardArrows();
+}
+
+function updateCardArrows() {
+    const position = cardScrollTarget ?? window.scrollY;
+
+    document.getElementById('previousCard').setAttribute('aria-disabled', position <= 2);
+    document.getElementById('nextCard').setAttribute('aria-disabled', position >= maxScroll() - 2);
+
+    // the scroll has settled once no scroll event arrives for a moment
+    clearTimeout(cardScrollTimer);
+    cardScrollTimer = setTimeout(function () {
+        if (cardScrollTarget !== null) {
+            cardScrollTarget = null;
+            updateCardArrows();
+        }
+    }, 150);
+}
+
+window.addEventListener('scroll', updateCardArrows, { passive: true });
+window.addEventListener('resize', updateCardArrows);
+
 window.onload = function () {
+    updateCardArrows();
+
     // leave the first title standing for visitors who ask for less motion
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
 
