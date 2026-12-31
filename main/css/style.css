@@ -276,6 +276,27 @@ header .button:focus-visible {
     cursor: default;
 }
 
+/* sage behind the status bar and Dynamic Island on iPhone. Safari needs a
+   solid fixed element at the top, over 10px tall, to take its colour from */
+.status-tint {
+    display: none;
+}
+
+@supports (-webkit-touch-callout: none) {
+    @media (max-width: 700px) {
+        .status-tint {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 12px;
+            background-color: var(--sage);
+            pointer-events: none;
+        }
+    }
+}
+
 /* icons */
 
 .icon-set {
