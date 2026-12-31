@@ -512,3 +512,44 @@ header .button:focus-visible {
         break-inside: avoid;
     }
 }
+
+/* iPhone and iPad browsers: Safari paints scrolling page content behind the
+   status bar and Dynamic Island, but not fixed layers. So on phones the photo
+   is part of the page, repeating downwards, instead of a fixed layer. */
+@supports (-webkit-touch-callout: none) {
+    @media (max-width: 700px) {
+        /* matches the top edge of the photo, for the strip above the page */
+        html,
+        body {
+            background-color: #404239;
+        }
+
+        body {
+            position: relative;
+            isolation: isolate;
+            min-height: 100vh;
+        }
+
+        /* the photo, then from 1620/1300 of the width down, a seamless repeat of it */
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            z-index: -1;
+        }
+
+        body::before {
+            top: 124.6vw;
+            bottom: 0;
+            background: url("../img/bg_vert_repeat.jpg") center top / 100% auto repeat-y;
+        }
+
+        body::after {
+            top: 0;
+            height: 124.7vw;
+            background: url("../img/bg_vert.jpg") center top / 100% auto no-repeat;
+        }
+    }
+}
