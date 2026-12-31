@@ -95,6 +95,10 @@ function toggleDarkMode() {
 
     document.documentElement.dataset.theme = currentThemeDark ? 'dark' : 'light';
     selector.textContent = currentThemeDark ? 'Light theme' : 'Dark theme';
+
+    // keep the browser bar on the current theme's sage
+    const sage = getComputedStyle(document.documentElement).getPropertyValue('--sage').trim();
+    document.querySelector('meta[name="theme-color"]').content = sage;
 }
 
 // space left above a card when the arrows scroll to it
