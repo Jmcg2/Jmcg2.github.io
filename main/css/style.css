@@ -117,6 +117,10 @@ button:focus-visible {
     max-width: 1504px;
     margin: 0 auto;
     padding: clamp(28px, 4.5vw, 64px) clamp(16px, 4.5vw, 72px) 64px;
+    /* viewport-fit=cover lets the page reach under the notch and home bar */
+    padding-top: max(clamp(28px, 4.5vw, 64px), env(safe-area-inset-top));
+    padding-right: max(clamp(16px, 4.5vw, 72px), env(safe-area-inset-right));
+    padding-left: max(clamp(16px, 4.5vw, 72px), env(safe-area-inset-left));
 }
 
 .intro {
@@ -274,27 +278,6 @@ header .button:focus-visible {
     background: var(--card);
     color: var(--edge-strong);
     cursor: default;
-}
-
-/* sage behind the status bar and Dynamic Island on iPhone. Safari needs a
-   solid fixed element at the top, over 10px tall, to take its colour from */
-.status-tint {
-    display: none;
-}
-
-@supports (-webkit-touch-callout: none) {
-    @media (max-width: 700px) {
-        .status-tint {
-            display: block;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 12px;
-            background-color: var(--sage);
-            pointer-events: none;
-        }
-    }
 }
 
 /* icons */
@@ -500,7 +483,7 @@ header .button:focus-visible {
 @media (max-width: 700px) {
     /* leaves room to scroll the last card clear of the arrows */
     .page {
-        padding-bottom: 88px;
+        padding-bottom: calc(88px + env(safe-area-inset-bottom));
     }
 
     .card-nav {
