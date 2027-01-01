@@ -490,6 +490,18 @@ header .button:focus-visible {
         display: flex;
     }
 
+    /* the photo fades to black under the status bar, and Safari colours
+       that bar from the page background */
+    body {
+        background-color: #000;
+    }
+
+    body::before {
+        background:
+            linear-gradient(#000 0, rgba(0, 0, 0, 0.85) 40px, rgba(0, 0, 0, 0.45) 110px, transparent 220px),
+            url("../img/bg_vert.jpg") center top / cover no-repeat;
+    }
+
     main {
         grid-template-columns: minmax(0, 1fr);
     }
